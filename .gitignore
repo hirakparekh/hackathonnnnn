@@ -1,0 +1,12 @@
+# raw datasets (too big for git; download from https://github.com/logpai/loghub)
+*.zip
+*.tar.gz
+*.tgz
+*.log
+openstack dataset/
+
+# pipeline output
+out/
+
+__pycache__/
+.pytest_cache/
