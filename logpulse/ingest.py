@@ -208,7 +208,9 @@ def run(root, out, only=None, limit=None, csv=False):
         if not member.lower().endswith(".log"):
             continue
         source = rel(path, member)
-        dataset = detect_dataset(f"{path.relative_to(root)}/{member}") or PurePosixPath(member).stem
+        # unknown formats are named after the file; keep only safe chars so the name can't escape out/
+        dataset = (detect_dataset(f"{path.relative_to(root)}/{member}")
+                   or re.sub(r"[^A-Za-z0-9_-]", "_", PurePosixPath(member.replace("\\", "/")).stem))
         key = (dataset, PurePosixPath(member).name)
         if (only and dataset not in only) or key in seen:  # same file loose and inside an archive
             continue
